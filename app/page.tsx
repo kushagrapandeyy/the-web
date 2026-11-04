@@ -13,8 +13,6 @@ export default function Home() {
       <main id="main-content">
         <HomeHero />
 
-        <SelectedWork />
-
         <section id="about-section" className="page-width section-space border-t border-paper/10">
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[0.7fr_1.3fr] md:gap-20">
             <Reveal className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg bg-raised">
@@ -28,6 +26,8 @@ export default function Home() {
             </Reveal>
           </div>
         </section>
+
+        <SelectedWork />
 
         <TechnicalStack />
 
