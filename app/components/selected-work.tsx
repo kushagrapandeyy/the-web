@@ -25,32 +25,21 @@ const projects = [
     role: "Founder · Product & engineering",
     image: "/ProjectPngs/firmlyticSolutions.png",
     alt: "Firmlytic Solutions company website, separate from the private legal beta",
-    description: "I founded Firmlytic Solutions and build Sainya Mitra, its legal-tech product. Currently in beta, it brings case records, tracking and client access into one platform, with 1,000+ registered cases across High Court and Supreme Court forums.",
+    description: "I founded Firmlytic and built Sainya Mitra with a law practice. The beta tracks 1,000+ cases and connects each case to its filings and client account. A small engineering team now manages it day to day.",
     architecture: "React handles the case interface, Hasura supports data access, and AWS hosts the backend infrastructure.",
     status: "Sainya Mitra · Beta",
     caption: "Company website. The legal application is Sainya Mitra, in beta.",
   },
   {
-    slug: "Capstone",
-    title: "Lyra",
-    role: "Primary engineer",
-    image: "/ProjectPngs/capstone-dating.png",
-    alt: "Lyra application interface",
-    description: "A sponsored ASU capstone connecting matching, conversation, and community. As primary engineer, I led the architecture and full-stack build for Endless Moments LLC.",
-    architecture: "React delivers the interface; FastAPI runs weighted matching. PostgreSQL stores preferences, matches, and conversations.",
-    status: "Completed ASU capstone · Spring 2026",
-    caption: "Application interface. Sponsored by Endless Moments LLC.",
-  },
-  {
-    slug: "sspandey",
-    title: "SS Pandey & Associates",
-    role: "Junior developer",
-    image: "/ProjectPngs/sspandey.png",
-    alt: "SS Pandey & Associates public website",
-    description: "Giving a legal team remote access to documents that were tied to the office network. I built Spring Boot services, secured the APIs, and added caching.",
-    architecture: "Spring Boot services and JWT-secured REST APIs connect remote staff to the existing document workflow. Caching reduces repeat retrievals.",
-    status: "Legacy systems & remote access",
-    caption: "Public website. My contribution was the internal document system.",
+    slug: "ask-a-yc-founder",
+    title: "Ask a YC Founder",
+    role: "Full-stack developer",
+    image: "/ProjectPngs/ask-a-yc-founder.svg",
+    alt: "A reviewed draft becomes a web article, PDF, Markdown file and plain text download",
+    description: "I built a site where founders can compare real applications and practice interviews. Behind it, editors can update one guide and publish it in four formats.",
+    architecture: "Next.js serves the site. In Payload CMS, a change to the text or media sends the new version back for review.",
+    status: "Independent publication · Next.js and Payload CMS",
+    caption: "The publishing workflow for the team behind Attack Capital (YC W22).",
   },
 ];
 
@@ -182,6 +171,9 @@ export function SelectedWork() {
       <TextReveal className="work-heading mb-10 font-display tracking-tight text-paper">Selected work.</TextReveal>
       <div className="project-reel-list grid gap-8">
         {projects.map((project, index) => <ProjectPanel key={project.slug} project={project} index={index} panelRef={panelRefs[index]} nextRef={panelRefs[index + 1]} enhanced={enhanced} tilt={tilt} />)}
+      </div>
+      <div className="mt-6 flex justify-end sm:mt-8">
+        <Link href="/projects" className="text-link">View all projects <ArrowUpRight aria-hidden="true" size={18} /></Link>
       </div>
     </section>
   );
