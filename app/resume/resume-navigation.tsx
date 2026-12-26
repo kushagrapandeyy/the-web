@@ -8,7 +8,7 @@ const sections = [
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
-  { id: "credentials", label: "Credentials" },
+  { id: "credentials", label: "Courses" },
 ];
 
 export function ResumeNavigation() {
@@ -55,11 +55,11 @@ export function ResumeNavigation() {
     <div className="relative">
       <span aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-px bg-paper/10 lg:block"><motion.span className="absolute inset-0 origin-top bg-accent-300/60" style={{ scaleY: reduce ? scrollYProgress : progress }} /></span>
       <div ref={scroller} className="relative overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <ul className="flex w-max gap-5 lg:w-full lg:flex-col lg:gap-1">
+        <ul className="flex w-full justify-between gap-2 sm:justify-start sm:gap-6 lg:flex-col lg:gap-1">
           {sections.map(({ id, label }) => <li key={id}>
-            <motion.a href={`#${id}`} aria-current={active === id ? "location" : undefined} whileHover={{ x: reduce ? 0 : 3 }} transition={{ type: "spring", stiffness: 420, damping: 32 }} className={`relative flex min-h-[44px] items-center whitespace-nowrap text-sm transition-colors lg:pl-5 ${active === id ? "text-accent-300" : "text-secondary hover:text-paper"}`}>
+            <motion.a href={`#${id}`} aria-current={active === id ? "location" : undefined} whileHover={{ x: reduce ? 0 : 3 }} transition={{ type: "spring", stiffness: 420, damping: 32 }} className={`relative flex min-h-[44px] items-center whitespace-nowrap text-xs transition-colors sm:text-sm lg:pl-5 ${active === id ? "text-accent-300" : "text-secondary hover:text-paper"}`}>
               {active === id && <motion.span aria-hidden="true" layoutId="resume-section-marker" className="absolute inset-x-0 bottom-0 h-px bg-accent-300 lg:inset-x-auto lg:inset-y-3 lg:left-0 lg:h-auto lg:w-[2px]" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }} />}
-              {label}
+              {id === "experience" ? <><span className="sm:hidden">Work</span><span className="hidden sm:inline">Experience</span></> : label}
             </motion.a>
           </li>)}
         </ul>

@@ -18,7 +18,7 @@ export function ProjectsContent({ projects, views, category }: Props) {
     <main id="main-content" className="page-width pb-24 pt-28 sm:pt-32">
       <div>
         <TextReveal as="h1" className="page-title">{category === "engineering" ? "What I’ve built." : "What I’ve designed."}</TextReveal>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-secondary">{category === "engineering" ? "Work across web applications, backend systems, and data analysis, including my completed Spring 2026 capstone at ASU." : "Interface studies and prototypes from my computer science and film work at ASU."}</p>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-secondary">{category === "engineering" ? "From tracing a number back to an SEC filing to helping lawyers track a case, these are the systems I’ve built and the decisions behind them." : "Interface studies and prototypes from my computer science and film work at ASU."}</p>
         <nav aria-label="Project categories" className="mb-12 mt-8 flex gap-7 border-b border-paper/10">
           {([['engineering', '/projects', 'Engineering'], ['design', '/design', 'Design']] as const).map(([key, href, label]) => <Link key={key} href={href} aria-current={category === key ? "page" : undefined} className={`inline-flex min-h-[48px] items-center border-b-2 pb-3 text-sm ${category === key ? "border-accent-300 text-accent-300" : "border-transparent text-secondary hover:text-paper"}`}>{label}</Link>)}
         </nav>

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import { useMDXComponent } from "next-contentlayer/hooks";
 import { motion, useReducedMotion } from "framer-motion";
+import { FilingReplay } from "./filing-replay";
 import { Reveal } from "./reveal";
 
 function ImageLightbox({ src, alt = "" }: ComponentProps<"img">) {
@@ -38,6 +39,7 @@ function ImageLightbox({ src, alt = "" }: ComponentProps<"img">) {
 // MDX wraps images in paragraphs. The preview button is phrasing content;
 // the modal is portaled to the body so paragraph markup stays valid.
 const components = {
+  FilingReplay,
   img: ImageLightbox,
   Image,
   h2: ({ children, id }: ComponentProps<"h2">) => <Reveal as="h2" id={id}>{children}</Reveal>,

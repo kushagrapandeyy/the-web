@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 // Keep MDX out of the edge bundle; check-analytics verifies this list against published projects.
 const publishedSlugs = new Set([
   "Capstone", "bookstore", "checkoutRedesign", "firmlyticSolutions",
-  "kushagrapandey", "photoQuizGame", "priceTracker", "salesExplorer", "sspandey",
+  "kushagrapandey", "passport", "photoQuizGame", "priceTracker", "salesExplorer", "sspandey",
   "startupPitch", "tempeCameraRedesign",
 ]);
 export const config = {

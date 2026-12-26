@@ -9,6 +9,17 @@ import { TextReveal } from "./text-reveal";
 
 const projects = [
   {
+    slug: "passport",
+    title: "Passport",
+    role: "Open-source developer",
+    image: "/ProjectPngs/passport.svg",
+    alt: "Berkshire Hathaway’s 2016 revenue across three annual filings",
+    description: "A company can report two different numbers for the same year. I built a tool that checks the figure an analyst could have seen on a specific date, down to the cell in the original SEC filing.",
+    architecture: "A Python CLI and API query an archive in DuckDB, check the fiscal period and flag uncertain matches for review.",
+    status: "Open source · Python and DuckDB",
+    caption: "Compare the original filings for Berkshire Hathaway and Hertz in the case study.",
+  },
+  {
     slug: "firmlyticSolutions",
     title: "Firmlytic Solutions",
     role: "Founder · Product & engineering",
@@ -146,9 +157,9 @@ export function SelectedWork() {
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const panels = Array.from(section.current?.querySelectorAll<HTMLElement>(".project-reel-panel") ?? []);
     const update = () => {
-      // Sticky cards must fit below the final 8.5rem offset, including after fonts load or zoom changes.
+      // Allow room for the final sticky card, including after fonts load or zoom changes.
       const tallest = Math.max(0, ...panels.map(panel => panel.offsetHeight));
-      const stickyTop = 8.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const stickyTop = (7 + (panels.length - 1) * 0.75) * parseFloat(getComputedStyle(document.documentElement).fontSize);
       setEnhanced(media.matches && tallest > 0 && tallest + stickyTop + 24 <= window.innerHeight);
       setTilt(media.matches && pointer.matches);
     };

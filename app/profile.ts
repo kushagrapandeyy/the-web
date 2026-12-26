@@ -1,6 +1,8 @@
-export const introduction = "Software engineer based in New York, NY. Looking for new grad and entry-level software engineering roles. Open to relocation.";
+export const jobSearch = "I’m looking for an early-career software engineering role and am open to relocation.";
 
-export const resumeSummary = "Software engineer based in New York, NY, and founder of Firmlytic. Graduated from Arizona State University in May 2026 with a B.S. in Computer Science and a film minor.";
+export const introduction = `Software engineer based in New York, NY. ${jobSearch}`;
+
+export const resumeSummary = "I build publishing tools at Better Financial and case management software at Firmlytic. I’m looking for an early-career engineering role working on products, APIs or automation.";
 
 export const technicalSkills = [
   {
@@ -16,21 +18,21 @@ export const technicalSkills = [
   {
     label: "Backend & APIs",
     context: "APIs and application services.",
-    skills: ["Node.js", "FastAPI", "Spring Boot", "REST APIs", "Microservices"],
+    skills: ["Node.js", "Express", "FastAPI", "Spring Boot", "REST APIs", "WebSockets", "OAuth", "JWT"],
   },
   {
     label: "Data systems",
     context: "Databases, caching, and data access.",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Hasura"],
+    skills: ["PostgreSQL", "DuckDB", "MongoDB", "MySQL", "Redis", "Hasura"],
   },
   {
     label: "Cloud & infrastructure",
     context: "Hosting, containers, and deployment.",
-    skills: ["AWS EC2", "AWS Lambda", "DynamoDB", "Docker", "Cloudflare", "Vercel", "Render"],
+    skills: ["AWS EC2", "Lambda", "DynamoDB", "IAM", "CloudWatch", "Docker", "Cloudflare", "Sentry"],
   },
   {
     label: "AI & developer tools",
     context: "Model APIs and development tools.",
-    skills: ["Claude API", "OpenAI API", "Gemini API", "Codex", "Claude Code", "Git/GitHub"],
+    skills: ["Claude API", "OpenAI API", "MCP", "Codex", "Claude Code", "Git", "GitHub Actions"],
   },
 ];

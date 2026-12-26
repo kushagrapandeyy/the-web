@@ -51,7 +51,7 @@ export function TechnicalStack() {
             pointerX.set(event.clientX - bounds.left);
             pointerY.set(event.clientY - bounds.top);
           }}>
-            {!reduce && <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: light }} />}
+            <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 motion-reduce:hidden" style={{ background: light }} />
             <AnimatePresence initial={false} mode="popLayout">
               <motion.div key={selected.label} initial={{ opacity: 0, y: reduce ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : -8 }} transition={{ duration: reduce ? 0 : 0.18 }} className="relative">
                 <div className="flex min-h-[108px] items-start justify-between gap-4 sm:min-h-[90px]">

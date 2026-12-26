@@ -1,0 +1,61 @@
+---
+title: Passport
+description: "What did a company report on a given date? I built a Python CLI and API that trace revenue and operating income to the exact cell in an SEC filing."
+date: "2026-11-01"
+repository: kushagrapandeyy/PassPort
+role: Developer and maintainer
+tags: ["Python", "DuckDB", "lxml", "Pydantic", "pytest"]
+status: "Open source, in development"
+published: true
+image: /ProjectPngs/passport.svg
+---
+
+<span id="evidence" />
+
+<FilingReplay />
+
+<span id="problem-and-intended-users" />
+
+## Three filings, one fiscal year
+
+Berkshire Hathaway reported $223.604 billion in revenue for 2016. Two annual reports later, the column for that same year showed $215.114 billion. The [accounting note](https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/R9.htm) explains the change in presentation. If I used the newest number to recreate a decision made in 2017, I’d be giving the analyst information they couldn’t have had.
+
+That’s the problem I built Passport to solve. An analyst can bring a value from a spreadsheet, pick a research date and see the source behind the comparison. Sometimes the amount stays the same and only the citation changes.
+
+<span id="role-and-ownership" />
+
+## What I built
+
+<span id="what-i-implemented" />
+
+I wrote a Python command-line tool and API that read archived filings, compare an input against the reported figure and return the difference in dollars. Each verified result includes the filing ID, fiscal dates, row, column and time the source became eligible under the selected policy.
+
+The replay above uses six examples from [the offline demo](https://github.com/kushagrapandeyy/PassPort/blob/dev/docs/public-filing-replay.md). You can inspect each statement or run `passport demo --json` after [installing Passport](https://github.com/kushagrapandeyy/PassPort#start-here). These examples show how individual filings differ. The verifier also checks whether the archive covers the relevant period before selecting a reference.
+
+<span id="architecture-and-decisions" />
+
+## A correct number can still have the wrong source
+
+I found a case where a quarterly filing repeated Costco’s annual revenue. The amount matched, but the primary income statement had no column covering the full fiscal year. Matching the number alone would have let the wrong filing through.
+
+I changed the selection rules to check the exact start and end dates against the statement column. When a later annual report repeats the figure, the source can change at the cutoff even with a zero dollar difference. I [documented that decision](https://github.com/kushagrapandeyy/PassPort/blob/dev/docs/decisions/0001-costco-vintage.md) and tested the instants before, at and after the cutoff.
+
+- **Time.** I keep the SEC acceptance timestamp separate from the modeled availability time. The demo uses midnight in New York on the next federal business day.
+- **Evidence.** DuckDB stores the local data. The parser reads the statement cell and normalizes units before comparing amounts.
+- **Uncertainty.** Missing coverage or competing cells can send the row to review. The analyst can inspect the reason instead of receiving a guessed reference.
+
+<span id="current-status" />
+
+## What the tests cover
+
+I also built a read-only tool for an assistant. Python selects the filing and checks the amount. The assistant can summarize the result or hand it to a person. A fabricated citation, a changed receipt or a timeout triggers a handoff.
+
+The [evaluation](https://github.com/kushagrapandeyy/PassPort/blob/dev/docs/verify-agent-eval.md) covers 14 scripted scenarios, each repeated five times. Those runs test the handoff rules with a simulated responder. They don’t measure a live model’s accuracy.
+
+<span id="limitations-and-next-steps" />
+
+## What I’d test next
+
+The current verifier covers consolidated US GAAP revenue and operating income. The examples here informed development. Before publishing an accuracy figure, I’d have a human reviewer settle the disputed labels and evaluate a separate set of filings I haven’t used to tune the rules.
+
+[Read the benchmark notes](https://github.com/kushagrapandeyy/PassPort/blob/dev/docs/verify-benchmark-v1.md) or [explore the source code](https://github.com/kushagrapandeyy/PassPort).

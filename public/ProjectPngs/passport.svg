@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Passport, Berkshire Hathaway fiscal 2016 revenue</title>
+  <desc id="desc">The original and next annual reports both show 223,604 million dollars. The 2018 report shows 215,114 million dollars for that same year.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#496b60" stroke-width="1" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" rx="24" fill="#0f312d"/>
+  <rect width="960" height="600" rx="24" fill="url(#grid)"/>
+  <g fill="#f3f7ed" font-family="Arial, sans-serif">
+    <g fill="none" stroke="#86e5bd" stroke-width="4">
+      <rect x="54" y="47" width="42" height="51" rx="6"/>
+      <circle cx="75" cy="68" r="11"/><path d="M63 87h24M64 68h22"/>
+    </g>
+    <text x="114" y="89" font-size="48" font-weight="bold" letter-spacing="-2">Passport</text>
+    <text x="902" y="82" text-anchor="end" fill="#a2e3c8" font-size="22" font-family="monospace" letter-spacing="2">SEC / 10-K</text>
+    <rect x="63" y="162" width="835" height="389" rx="12" fill="#94b7a2" transform="rotate(-2 480 348)"/>
+    <rect x="52" y="144" width="856" height="388" rx="12" fill="#f3f3e9"/>
+    <g fill="#193832">
+      <text x="92" y="208" font-size="38" font-weight="bold" letter-spacing="-1">Berkshire Hathaway</text>
+      <text x="92" y="248" font-size="24">FY2016 revenue</text>
+      <text x="868" y="248" text-anchor="end" font-size="22">USD millions</text>
+      <path d="M92 275H868M92 344H868M92 410H868" stroke="#a1afa7" stroke-width="2"/>
+      <rect x="76" y="424" width="808" height="71" rx="7" fill="#bce9ce"/>
+      <g font-size="27" font-family="monospace">
+        <text x="93" y="320">2016 10-K</text>
+        <text x="93" y="389">2017 10-K</text>
+        <text x="93" y="469">2018 10-K</text>
+        <g text-anchor="end" font-size="34" font-weight="bold">
+          <text x="868" y="320">$223,604</text>
+          <text x="868" y="389">$223,604</text>
+          <text x="868" y="470">$215,114</text>
+        </g>
+      </g>
+      <path fill="none" stroke="#197350" stroke-width="4" d="M442 463h157m-18 18 18-18-18-18"/>
+    </g>
+  </g>
+</svg>
