@@ -181,42 +181,45 @@
   }
 }
 
-/* Print the same entries in a single column. Supplemental work stays on screen. */
+/* Print the same résumé content in one column. */
 @media print {
-  @page { size: letter; margin: 0.42in 0.52in; }
-  .resume { max-width: none; padding: 0 !important; font-family: Arial, sans-serif; font-size: 10.5pt; line-height: 1.2; font-variant-ligatures: none; color: #243333; }
+  @page { size: letter; margin: 0.38in 0.48in; }
+  .resume { max-width: none; padding: 0 !important; font-family: Arial, sans-serif; font-size: 10pt; line-height: 1.16; font-variant-ligatures: none; color: #243333; }
   .resume * { color: inherit; letter-spacing: normal; font-size: inherit; line-height: inherit; }
   .resume svg, .resume .print\:hidden { display: none !important; }
-  .resume .resume-heading { padding: 0; border: none; }
+  .resume .resume-heading { display: flex; flex-direction: column; padding: 0; border: none; }
+  .resume .resume-summary { font: inherit; order: 1; max-width: none; margin-top: 5pt; }
+  .resume .resume-summary p { margin: 0; }
   .resume .resume-identity { width: 100%; flex-direction: row; align-items: baseline; justify-content: space-between; }
   .resume .resume-identity h1 { font-family: inherit; font-size: 24pt; font-weight: 700; letter-spacing: -0.012em; color: #102826; }
   .resume .resume-identity p { font-size: 12pt; font-weight: 600; color: #185b50; }
   .resume .resume-contact { margin-top: 3pt; gap: 0 11pt; font-size: 9pt; }
   .resume .resume-contact a, .resume .resume-title a { color: #144f48; text-decoration: underline; text-underline-offset: 1.5pt; }
   .resume .resume-grid { display: block; margin-top: 0; }
-  .resume section { margin-top: 8pt; }
-  .resume section h2 { margin: 0 0 5pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #81a9a1; font-size: 10pt; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #185b50; break-after: avoid; }
-  .resume .resume-entry { position: static; isolation: auto; transform: none !important; break-inside: avoid; margin: 0 0 6pt !important; }
+  .resume section { margin-top: 6pt; }
+  .resume section h2 { margin: 0 0 3pt; padding-bottom: 1pt; border-bottom: 0.75pt solid #81a9a1; font-size: 10pt; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #185b50; break-after: avoid; }
+  .resume .resume-entry { position: static; isolation: auto; transform: none !important; break-inside: avoid; margin: 0 0 4pt !important; }
   .resume .resume-row { display: block; }
   .resume .resume-period { line-height: 1.25; float: right; margin-left: 8pt; padding: 1pt 0 0; font-size: 9pt; color: #384c50; }
   .resume .resume-details { padding: 0; border: 0; }
-  .resume .resume-title, .resume .resume-meta { justify-content: flex-start; gap: 8pt; }
+  .resume .resume-title, .resume .resume-meta { display: inline-flex; justify-content: flex-start; gap: 8pt; margin: 0 6pt 0 0; }
   .resume .resume-title h3 a { display: inline; }
   .resume .resume-title h3 a, .resume .resume-title h3 a span { transform: none !important; }
   .resume .resume-title a { min-height: 0; gap: 0; }
   .resume .resume-title > a { line-height: 1.2; font-size: 8.5pt; }
   .resume h3 { line-height: 1.2; font-weight: 700; font-size: 11pt; color: #112826; }
   .resume .resume-meta { margin-top: 1pt; font-size: 10pt; }
-  .resume .resume-meta p { font-weight: 600; line-height: 1.2; }
-  .resume #projects .resume-title, .resume #projects .resume-meta { display: inline-flex; margin: 0 6pt 0 0; }
-  .resume #projects .resume-meta p { font-weight: 400; }
+  .resume .resume-meta p { font-weight: 400; line-height: 1.2; }
   .resume .resume-meta > span, .resume .resume-education span { font-size: 9pt; color: #43595a; }
   .resume .resume-details ul { margin: 2pt 0 0; padding-left: 12pt; }
-  .resume .resume-details li { margin: 1.75pt 0 0 !important; }
+  .resume .resume-details li { margin: 1.25pt 0 0 !important; }
   .resume li::marker { color: #185b50; }
+  .resume .resume-education h3 span { margin-left: 4pt; font-weight: 400; }
   .resume #education > p { margin-top: 1pt; }
 
   .resume #skills dl > div { display: flex; gap: 5pt; padding: 0; border: 0; margin-top: 1pt; font-size: 9.5pt; }
   .resume #skills dt { width: 114pt; font-weight: 600; flex-shrink: 0; }
   .resume #skills dd { margin: 0; }
+  .resume #credentials > div { font-size: 9.5pt; }
+  .resume #credentials a { display: inline-block; width: 145pt; min-height: 0; color: #144f48; text-decoration: underline; text-underline-offset: 1pt; }
 }

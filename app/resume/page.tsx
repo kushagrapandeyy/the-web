@@ -1,5 +1,5 @@
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
-import { resumeSummary, technicalSkills } from "../profile";
+import { jobSearch, resumeSummary, technicalSkills } from "../profile";
 import { PrintButton } from "./print-button";
 import { ResumeNavigation } from "./resume-navigation";
 import { ResumeCaseLink, ResumeEntry, ResumeSkill } from "./resume-motion";
@@ -10,18 +10,11 @@ export const metadata = {
   description: resumeSummary,
 };
 
-// Keep print focused on the languages and tools used in the selected work.
-const featuredSkills = [
-  ["Languages", ["TypeScript", "JavaScript", "Python", "Java", "SQL"]],
-  ["Frameworks and APIs", ["React", "Next.js", "Node.js", "Express", "FastAPI", "Spring Boot", "REST APIs", "WebSockets", "OAuth", "MCP"]],
-  ["Data and infrastructure", ["PostgreSQL", "DuckDB", "MongoDB", "AWS EC2", "Lambda", "Docker", "GitHub Actions", "CloudWatch"]],
-] as const;
-
 function Entries({ entries }: { entries: Entry[] }) {
   return (
     <div className="space-y-10">
       {entries.map(entry => (
-        <ResumeEntry key={entry.name} className={entry.webOnly ? "print:hidden" : ""}>
+        <ResumeEntry key={entry.name}>
           <div className="resume-row grid gap-3 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-6">
             <div className="resume-period pt-1 text-xs font-medium leading-6 tabular-nums text-muted">{entry.period}</div>
             <div className="resume-details min-w-0 border-l border-paper/15 pl-5 sm:pl-6">
@@ -61,7 +54,10 @@ export default function ResumePage() {
           </div>
           <PrintButton />
         </div>
-        <p className="mt-5 max-w-[46rem] text-base leading-relaxed text-secondary print:hidden sm:text-lg">{resumeSummary}</p>
+        <div className="resume-summary mt-5 max-w-[46rem] text-base leading-relaxed text-secondary sm:text-lg">
+          <p>{resumeSummary}</p>
+          <p className="mt-1">{jobSearch}</p>
+        </div>
         <div className="resume-contact mt-4 flex flex-wrap items-center gap-x-6 text-sm text-secondary">
           <span><MapPin size={16} aria-hidden="true" />New York, NY</span>
           <a href="mailto:kushagrapandeyy@gmail.com"><Mail size={16} aria-hidden="true" />kushagrapandeyy@gmail.com</a>
@@ -83,31 +79,32 @@ export default function ResumePage() {
           </section>
           <section id="education" aria-labelledby="education-heading">
             <h2 id="education-heading">Education</h2>
-            <div className="resume-education flex flex-wrap justify-between gap-x-6 gap-y-1">
-              <h3 className="text-xl font-semibold text-paper">Arizona State University</h3>
+            <div className="resume-education flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 className="text-xl font-semibold text-paper">
+                Arizona State University{" "}
+                <span className="mt-1 block text-sm font-normal text-muted print:inline">Ira A. Fulton Schools of Engineering, Tempe, AZ</span>
+              </h3>
               <span className="text-sm text-secondary">May 2026</span>
             </div>
             <p className="mt-2 text-secondary">B.S. in Computer Science, minor in Film and Media Production</p>
-            <p className="mt-2 text-sm text-muted print:hidden">Ira A. Fulton Schools of Engineering, Tempe, AZ</p>
+            <p className="mt-2 text-sm text-secondary">Coursework in data structures and algorithms, databases, AI, operating systems, HCI and theoretical computer science.</p>
           </section>
           <section id="skills" aria-labelledby="skills-heading">
             <h2 id="skills-heading">Technical skills</h2>
-            <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2 print:hidden">
+            <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2 print:block">
               {technicalSkills.map(({ label, skills }) => <ResumeSkill key={label} label={label} skills={skills} />)}
             </dl>
-            <dl className="hidden print:block">
-              {featuredSkills.map(([label, skills]) => (
-                <div key={label}><dt>{label}</dt><dd>{skills.join(", ")}</dd></div>
-              ))}
-            </dl>
           </section>
-          <section id="credentials" className="print:hidden" aria-labelledby="credentials-heading">
+          <section id="credentials" aria-labelledby="credentials-heading">
             <h2 id="credentials-heading">Google Cloud coursework</h2>
-            <div className="flex flex-wrap gap-x-10 gap-y-3">
+            <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 print:block">
               {courses.map(course => (
-                <a key={course.name} className="text-link" href={course.url} target="_blank" rel="noopener noreferrer">
-                  {course.name} <ArrowUpRight aria-hidden="true" size={16} />
-                </a>
+                <div key={course.name}>
+                  <a className="text-link" href={course.url} target="_blank" rel="noopener noreferrer">
+                    {course.name} <ArrowUpRight aria-hidden="true" size={16} />
+                  </a>{" "}
+                  <p className="mt-1 text-sm leading-6 text-secondary print:inline">{course.detail}</p>
+                </div>
               ))}
             </div>
           </section>

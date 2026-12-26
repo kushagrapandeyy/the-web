@@ -21,7 +21,7 @@ export default function Home() {
             </Reveal>
             <Reveal>
               <h2 className="section-title">An engineer with an eye for the whole product.</h2>
-              <p className="mt-6 leading-relaxed text-secondary">At Better Financial, I build tools that take a post from a first draft through approval and publishing across eight social networks. I also founded Firmlytic Solutions, where I work with a law practice to keep case files, filings and client updates together.</p>
+              <p className="mt-6 leading-relaxed text-secondary">At Better Financial, I build tools that help marketers draft, approve, schedule and publish social posts. I also founded Firmlytic Solutions, where I work with a law practice to keep case files, filings and client updates together.</p>
               <p className="mt-4 leading-relaxed text-secondary">The part I like most is figuring out what happens when something goes wrong. Can a delayed job resume without posting twice? Can an analyst trace a number back to the filing they had at the time? That second question led me to build <a className="text-accent-300 underline underline-offset-4" href="/projects/passport">Passport</a>.</p>
               <p className="mt-4 leading-relaxed text-secondary">I graduated from Arizona State University in May 2026 with a B.S. in Computer Science and a minor in Film and Media Production.</p>
             </Reveal>

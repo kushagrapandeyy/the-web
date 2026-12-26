@@ -2,18 +2,18 @@ export const jobSearch = "I’m looking for an early-career software engineering
 
 export const introduction = `Software engineer based in New York, NY. ${jobSearch}`;
 
-export const resumeSummary = "I build publishing tools at Better Financial and case management software at Firmlytic. I’m looking for an early-career engineering role working on products, APIs or automation.";
+export const resumeSummary = "I have 2+ years of full-stack experience building publishing tools and case management software.";
 
 export const technicalSkills = [
   {
     label: "Languages",
     context: "Languages for applications, backend services, and data work.",
-    skills: ["TypeScript", "JavaScript", "Python", "Java", "SQL", "C/C++", "Swift"],
+    skills: ["TypeScript", "JavaScript", "Python", "Java", "SQL"],
   },
   {
     label: "Frontend & interaction",
     context: "Interfaces, interaction, and data visualization.",
-    skills: ["React", "Next.js", "HTML/CSS", "Tailwind CSS", "Framer Motion", "Expo", "D3.js"],
+    skills: ["React", "Next.js", "HTML/CSS", "Tailwind CSS", "Framer Motion", "D3.js"],
   },
   {
     label: "Backend & APIs",
@@ -28,7 +28,7 @@ export const technicalSkills = [
   {
     label: "Cloud & infrastructure",
     context: "Hosting, containers, and deployment.",
-    skills: ["AWS EC2", "Lambda", "DynamoDB", "IAM", "CloudWatch", "Docker", "Cloudflare", "Sentry"],
+    skills: ["AWS EC2", "Lambda", "DynamoDB", "RDS", "IAM", "CloudWatch", "Docker", "Cloudflare", "Sentry"],
   },
   {
     label: "AI & developer tools",
