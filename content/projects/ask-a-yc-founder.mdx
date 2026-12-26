@@ -1,0 +1,41 @@
+---
+title: Ask a YC Founder
+description: "I built a website where founders can study real applications and practice interviews, plus the publishing tools editors use to keep guides current."
+date: "2026-12-01"
+url: https://ask-a-yc-founder-api.onrender.com/
+role: Full-stack developer
+tags: ["TypeScript", "Next.js", "Payload CMS", "PostgreSQL"]
+status: "Independent publication"
+published: true
+image: /ProjectPngs/ask-a-yc-founder.svg
+---
+
+<span id="evidence" />
+
+![Ask a YC Founder publishing workflow. One reviewed draft supplies the website, PDF, Markdown and plain text.](/ProjectPngs/ask-a-yc-founder.svg)
+
+<span id="problem-and-intended-users" />
+
+## From reading an application to writing one
+
+A founder preparing to apply wants to see how other people answered a difficult question, then try answering it for their own company. I built the site around that sequence. Readers can compare past applications, work on an answer and practice under a timer before an interview.
+
+<span id="role-and-ownership" />
+<span id="what-i-implemented" />
+
+## One draft for every format
+
+I built the reader experience in Next.js and the editorial workspace in Payload CMS. Editors write a guide in Markdown. The website, PDF, Markdown download and plain text version all use the same source, so an editor can correct a date once.
+
+<span id="architecture-and-decisions" />
+
+## What happens after approval?
+
+Imagine a reviewer approves an application guide and an author replaces a chart before publication. The article still has the same title and URL, but the reviewer has never seen the new chart.
+
+I tied approval to the version the reviewer saw. Changing the copy or reviewed media clears approval. Editors can keep working on a draft while readers see the published edition.
+
+<span id="current-status" />
+<span id="limitations-and-next-steps" />
+
+Ask a YC Founder is an independent publication from the team behind Attack Capital (YC W22). Y Combinator has no affiliation with the publication and does not endorse it.
